@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic Onboarding & ICP - Andrea R.</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* CORE STYLES (Matching previous Audit style) */
+        * { box-sizing: border-box; }
+        
+        body {
+            background-color: #0f172a; /* Slate 900 */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 40px 0;
+            font-family: 'Urbanist', sans-serif;
+            color: #f1f5f9;
+        }
+
+        .slide-container {
+            background-color: #020617; /* Slate 950 */
+            width: 1280px;
+            height: 720px;
+            margin-bottom: 40px;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid #1e293b;
+        }
+
+        /* Gold Accent Line */
+        .slide-container::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #0f172a, #d4af37, #0f172a);
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2 { font-family: 'Cinzel', serif; margin: 0; color: #f8fafc; }
+        h1 { font-size: 64px; line-height: 1.1; }
+        h2 { font-size: 42px; color: #d4af37; margin-bottom: 30px; }
+        
+        h3 { 
+            font-family: 'Urbanist', sans-serif; 
+            font-size: 24px; 
+            font-weight: 700; 
+            color: #d4af37; 
+            margin: 0 0 10px 0;
+        }
+        
+        p, li { font-size: 18px; line-height: 1.6; color: #cbd5e1; margin-bottom: 10px; }
+        
+        .subtitle { font-size: 24px; color: #94a3b8; margin-top: 20px; font-weight: 300; }
+
+        /* LAYOUTS */
+        .title-slide { 
+            text-align: center; 
+            /* Adding background image to title slide */
+            background-image: linear-gradient(rgba(2, 6, 23, 0.85), rgba(2, 6, 23, 0.85)), url('https://images.unsplash.com/photo-1512453979798-5ea904ac66de?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .title-slide h1 span { color: #d4af37; display: block; margin-top: 10px; }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            height: 100%;
+            align-items: center;
+        }
+
+        .three-col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            width: 100%;
+        }
+        
+        /* New stacked layout for ICP slide */
+        .cards-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: 100%;
+            justify-content: center;
+        }
+
+        /* CARDS & TILES */
+        .card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #334155;
+            height: 100%;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        
+        .card:hover { transform: translateY(-5px); border-color: #d4af37; }
+        
+        .card-icon {
+            font-size: 32px;
+            color: #d4af37;
+            margin-bottom: 10px;
+            background: rgba(212, 175, 55, 0.1);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            float: right;
+        }
+
+        /* IMAGES */
+        .img-box {
+            width: 100%;
+            height: 400px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            position: relative;
+        }
+        
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(1.1);
+        }
+
+        /* CHECKLISTS & NEGATIVE AUDIENCE */
+        .negative-list li { padding-left: 30px; position: relative; margin-bottom: 20px; }
+        .negative-list li::before {
+            content: '\f00d'; /* X mark */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: #ef4444;
+            font-size: 20px;
+        }
+
+        .check-list li { padding-left: 30px; position: relative; margin-bottom: 20px; }
+        .check-list li::before {
+            content: '\f00c'; /* Check mark */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: #d4af37;
+            font-size: 20px;
+        }
+
+        /* ACTION BUTTONS (Download/Print) */
+        .action-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 9999;
+        }
+
+        .action-btn {
+            background-color: #d4af37;
+            color: #020617;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-family: 'Urbanist', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .action-btn.secondary { background: #1e293b; color: #d4af37; border: 2px solid #d4af37; }
+        .action-btn:hover { transform: translateY(-3px); box-shadow: 0 0 30px rgba(212, 175, 55, 0.6); }
+
+        /* PRINT STYLES */
+        @media print {
+            .action-buttons { display: none; }
+            body { background: #020617; padding: 0; display: block; }
+            .slide-container {
+                margin: 0;
+                border: none;
+                box-shadow: none;
+                page-break-after: always;
+                width: 100%;
+                height: 100vh;
+            }
+        }
+    </style>
+    <script>
+        function downloadHTML() {
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Onboarding_Strategy_Andrea.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+    </script>
+</head>
+<body>
+
+    <!-- FLOATING BUTTONS -->
+    <div class="action-buttons">
+        <button class="action-btn secondary" onclick="downloadHTML()">
+            <i class="fa-solid fa-download"></i> Download File
+        </button>
+        <button class="action-btn" onclick="window.print()">
+            <i class="fa-solid fa-file-pdf"></i> Save as PDF
+        </button>
+    </div>
+
+    <!-- SLIDE 1: COVER (Added Background Image) -->
+    <div class="slide-container title-slide">
+        <h1>Strategic Onboarding & <span>ICP Definition</span></h1>
+        <p class="subtitle">Go-to-Market Pilot | Prepared for Andrea R.</p>
+        <div style="margin-top: 40px; border: 1px solid #334155; display: inline-block; padding: 15px 40px; border-radius: 50px; background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(5px);">
+            <i class="fa-solid fa-rocket" style="color: #d4af37; margin-right: 10px;"></i> 
+            Phase 1: Pilot Activation
+        </div>
+    </div>
+
+    <!-- SLIDE 2: OBJECTIVE -->
+    <div class="slide-container">
+        <h2>1. Executive Objective</h2>
+        <div class="two-col">
+            <div>
+                <p><strong>Goal:</strong> Transition the LinkedIn profile and outreach strategy from "Executive Job Seeker" to <strong>"Business Owner & Investment Authority."</strong></p>
+                <div style="margin-top: 30px; padding: 30px; background: #1e293b; border-radius: 16px; border-left: 4px solid #ef4444;">
+                    <h3 style="color: #ef4444;">FROM: The "Job Seeker"</h3>
+                    <p style="margin:0;">"Open to Work" badge, employee mindset, generalist skills.</p>
+                </div>
+                <div style="margin-top: 20px; padding: 30px; background: #1e293b; border-radius: 16px; border-left: 4px solid #d4af37;">
+                    <h3>TO: The "Strategic Partner"</h3>
+                    <p style="margin:0;">"Open for Business," Strategic Partner mindset, Investment Authority.</p>
+                </div>
+            </div>
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                     alt="Executive Strategy"
+                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/d4af37?text=Image+Unavailable';">
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: POSITIONING -->
+    <div class="slide-container">
+        <h2>2. Positioning: The "Trust Deficit" Solution</h2>
+        <div class="two-col">
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                     alt="Handshake and Trust"
+                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/d4af37?text=Image+Unavailable';">
+            </div>
+            <div>
+                <h3>The Market Problem</h3>
+                <p>Real Estate agents are perceived as transactional, commission-hungry, and lacking in investment literacy. They "sell what they have" rather than "finding what the client needs."</p>
+                
+                <h3 style="margin-top: 30px;">The Andrea Solution</h3>
+                <p>A holistic <strong>Investment & Legal Advisor</strong> who bridges the gap between opportunity and security.</p>
+                <ul class="check-list" style="margin-top: 20px;">
+                    <li>Rigor of a <strong>Lawyer</strong></li>
+                    <li>Safety of a <strong>Compliance Officer</strong></li>
+                    <li>ROI-focus of an <strong>Investment Specialist</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: ICP TIERS (Converted to Image + Text Layout) -->
+    <div class="slide-container">
+        <h2>3. Ideal Customer Profile (ICP)</h2>
+        <div class="two-col">
+            <div class="cards-stack">
+                 <div class="card" style="padding: 20px;">
+                    <div class="card-icon"><i class="fa-solid fa-building-columns"></i></div>
+                    <h3>Tier A: The "Whales"</h3>
+                    <p><strong>Target:</strong> Family Offices (SFO/MFO), Private Hedge Funds.</p>
+                    <p style="font-size: 16px; color: #94a3b8; margin-top: 5px;"><strong>Pain:</strong> Fear legal pitfalls. Need "safe pair of hands" in UAE.</p>
+                </div>
+                <div class="card" style="padding: 20px;">
+                    <div class="card-icon"><i class="fa-solid fa-briefcase"></i></div>
+                    <h3>Tier B: Corporate</h3>
+                    <p><strong>Target:</strong> Private Holding Cos, Corporate Arms.</p>
+                    <p style="font-size: 16px; color: #94a3b8; margin-top: 5px;"><strong>Pain:</strong> Need asset diversification but lack regulatory knowledge.</p>
+                </div>
+                <div class="card" style="padding: 20px;">
+                    <div class="card-icon"><i class="fa-solid fa-user-tie"></i></div>
+                    <h3>Tier C: UHNWIs</h3>
+                    <p><strong>Target:</strong> Private Investors (Direct Acquisition).</p>
+                    <p style="font-size: 16px; color: #94a3b8; margin-top: 5px;"><strong>Pain:</strong> Tired of "off-plan" broker spam. Want risk advice.</p>
+                </div>
+            </div>
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1535982330050-f1c2fb79ff78?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                     alt="Target Strategy"
+                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/d4af37?text=Image+Unavailable';">
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: NEGATIVE AUDIENCE -->
+    <div class="slide-container">
+        <h2>4. The "Negative" Audience</h2>
+        <div class="two-col">
+            <div>
+                <p>We will actively filter out and ignore the following profiles to protect your time and brand positioning. <strong>We are not looking for a job or a sales role.</strong></p>
+                <ul class="negative-list" style="margin-top: 30px;">
+                    <li><strong>Realtors / Agents:</strong> They are competitors, not clients.</li>
+                    <li><strong>Real Estate Developers:</strong> Usually looking for sales staff, not advisory.</li>
+                    <li><strong>HR / Recruiters:</strong> You are seeking retainers/mandates, not a salary.</li>
+                </ul>
+            </div>
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                     alt="Focus Strategy"
+                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/d4af37?text=Image+Unavailable';">
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: PILOT SCOPE -->
+    <div class="slide-container">
+        <h2>5. The Pilot Scope ($200)</h2>
+        <p>This initial phase validates the message and strategy before scaling.</p>
+        <div class="three-col" style="margin-top: 40px;">
+            <div class="card" style="text-align: center;">
+                <h1 style="font-size: 48px; color: #d4af37; margin-bottom: 20px;">01</h1>
+                <h3>ICP List Building</h3>
+                <p>Identification of qualified prospects matching Tier A/B.</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <h1 style="font-size: 48px; color: #d4af37; margin-bottom: 20px;">02</h1>
+                <h3>Profile Audit</h3>
+                <p>Ensuring updates align 100% with "Business Owner" persona.</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <h1 style="font-size: 48px; color: #d4af37; margin-bottom: 20px;">03</h1>
+                <h3>Outreach Playbook</h3>
+                <p>Drafting the connection message that positions you as a peer.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: ACTIVATION -->
+    <div class="slide-container">
+        <h2>6. Immediate Activation</h2>
+        <div class="two-col">
+            <div>
+                <p>To commence the Pilot Phase immediately, please complete the following steps:</p>
+                <div style="margin-top: 30px; background: rgba(212, 175, 55, 0.1); padding: 30px; border-radius: 16px; border: 1px solid #d4af37;">
+                    <h3 style="margin-bottom: 15px;"><i class="fa-solid fa-file-contract"></i> Step 1: Upwork Activation</h3>
+                    <p style="color: #f1f5f9;"><strong>Please set up and approve the $200 Milestone on Upwork.</strong></p>
+                    <p style="font-size: 16px; margin-top: 10px;">This signals the formal start of the project and allows me to begin the work.</p>
+                </div>
+                <div style="margin-top: 20px;">
+                    <h3><i class="fa-solid fa-check"></i> Step 2: Strategy Approval</h3>
+                    <p>Confirm via chat that the ICP targets (Section 3) are correct.</p>
+                </div>
+            </div>
+            <div class="img-box">
+                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                     alt="Contract Signing"
+                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/d4af37?text=Image+Unavailable';">
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
